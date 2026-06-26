@@ -22,6 +22,14 @@ The churn target is imbalanced: about 78% of customers are labeled as no churn a
 
 To address this, the project uses class weighting during model training and evaluates performance with F1-score, ROC-AUC, and PR-AUC. The evaluation script also applies threshold tuning with a custom threshold of `0.35` to shift the precision-recall trade-off toward identifying more churn cases.
 
+## Threshold Tuning
+
+Since customer churn prediction is an imbalanced classification problem, the default threshold of `0.50` is not always the best choice. In this project, multiple thresholds are tested to analyze the precision-recall trade-off.
+
+A lower threshold such as `0.35` increases recall for the churn class, helping identify more customers who may leave. However, it also lowers precision, meaning more non-churn customers are incorrectly flagged as churn risks.
+
+This trade-off can be useful in customer retention scenarios where missing a likely churner may be more costly than contacting some customers who would not churn. In a real business setting, the final threshold should be selected based on the cost of false positives versus false negatives.
+
 ## Repository Structure
 
 ```text
@@ -46,7 +54,8 @@ customer-churn-prediction/
 └── results/
     ├── .gitkeep
     ├── metrics.json
-    └── confusion_matrix.png
+    ├── confusion_matrix.png
+    └── threshold_analysis.csv
 ```
 
 ## Tech Stack
@@ -78,6 +87,10 @@ customer-churn-prediction/
 ## Results
 
 The final evaluation metrics are saved in `results/metrics.json`.
+
+At threshold = `0.35`, the model reached churn recall of `0.85`, identifying most churn customers in the test set. However, churn precision was `0.30`, meaning the model produced a higher number of false positives. This demonstrates the trade-off between recall and precision in imbalanced churn prediction.
+
+The accuracy of `0.54` is not presented as the main result because the model is intentionally tuned to catch more churn cases. Lowering the threshold increases churn recall while accepting more false positives.
 
 | Metric | Value |
 | --- | ---: |
