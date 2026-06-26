@@ -3,7 +3,14 @@ from pathlib import Path
 import joblib
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score, roc_auc_score
+from sklearn.metrics import (
+    accuracy_score,
+    average_precision_score,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
 from sklearn.pipeline import Pipeline
 
 from preprocess import load_and_preprocess_data
@@ -22,6 +29,7 @@ def evaluate_model(model, X_test, y_test):
         "recall": recall_score(y_test, predictions),
         "f1_score": f1_score(y_test, predictions),
         "roc_auc": roc_auc_score(y_test, probabilities),
+        "pr_auc": average_precision_score(y_test, probabilities),
     }
 
 
@@ -29,12 +37,17 @@ def main():
     X_train, X_test, y_train, y_test, preprocessor = load_and_preprocess_data()
 
     models = {
-        "Logistic Regression": LogisticRegression(max_iter=1000, random_state=42),
+        "Logistic Regression": LogisticRegression(
+            max_iter=1000,
+            random_state=42,
+            class_weight="balanced",
+        ),
         "Random Forest": RandomForestClassifier(
             n_estimators=200,
             max_depth=8,
             min_samples_leaf=4,
             random_state=42,
+            class_weight="balanced",
         ),
     }
 

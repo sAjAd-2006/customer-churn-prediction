@@ -16,6 +16,12 @@ The dataset is synthetic and generated for educational purposes. It is not real 
 
 The generated dataset contains 1,500 customer records with features such as tenure, monthly charges, contract type, support tickets, late payments, usage score, and churn status.
 
+## Handling Class Imbalance
+
+The churn target is imbalanced: about 78% of customers are labeled as no churn and about 22% are labeled as churn. Because the majority class is much larger, accuracy alone can be misleading. A model can score well on accuracy by mostly predicting no churn while still missing many customers who are likely to churn.
+
+To address this, the project uses class weighting during model training and evaluates performance with F1-score, ROC-AUC, and PR-AUC. The evaluation script also applies threshold tuning with a custom threshold of `0.35` to shift the precision-recall trade-off toward identifying more churn cases.
+
 ## Repository Structure
 
 ```text
@@ -60,9 +66,9 @@ customer-churn-prediction/
 3. Drop the customer identifier from model features.
 4. Scale numerical features with `StandardScaler`.
 5. Encode categorical features with `OneHotEncoder`.
-6. Train Logistic Regression and Random Forest classifiers.
-7. Compare models using F1-score.
-8. Save the best model and evaluate it on the test set.
+6. Train class-weighted Logistic Regression and Random Forest classifiers.
+7. Compare models using F1-score, ROC-AUC, and PR-AUC.
+8. Save the best model and evaluate it with a tuned classification threshold.
 
 ## Models Used
 
@@ -75,11 +81,13 @@ The final evaluation metrics are saved in `results/metrics.json`.
 
 | Metric | Value |
 | --- | ---: |
-| Accuracy | 0.7867 |
-| Precision | 0.5185 |
-| Recall | 0.2154 |
-| F1-score | 0.3043 |
-| ROC-AUC | 0.7828 |
+| Accuracy | 0.5433 |
+| Precision | 0.3022 |
+| Recall | 0.8462 |
+| F1-score | 0.4453 |
+| ROC-AUC | 0.7806 |
+| PR-AUC | 0.5007 |
+| Threshold | 0.35 |
 
 ## How to Run
 
